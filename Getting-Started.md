@@ -13,7 +13,6 @@ For detailed system requirements and setup instructions, see the [README.md](htt
 ```bash
 git clone https://github.com/rdkcentral/Ripple.git
 cd Ripple
-git submodule update --init --recursive
 ```
 
 ## First‑time bootstrap
