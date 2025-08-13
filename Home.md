@@ -39,9 +39,5 @@ Services are independently deployable, systemd-based components that provide spe
 - **Config‑driven**: device/app/extension manifests
 - **Capabilities & grants**: privacy‑aware API surface
 
-> Tagline: _“let’s ripple better”_
-
 ---
 
-## Screenshots / Diagrams
-See [[Architecture]] for Mermaid diagrams. Add device‑specific images in `images/`.
