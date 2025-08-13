@@ -49,4 +49,4 @@ graph LR
 - **IEC**: inter‑extension comms via typed requests/events
 - **Manifests**: bootstrap configs (device, app library, extension list)
 
-See also: [[SDK & Contracts]], [[Manifests]], [[Brokers & Rules (jq)]].
+See also: [[Manifests]], [[Brokers & Rules (jq)]].
