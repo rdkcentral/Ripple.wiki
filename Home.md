@@ -33,7 +33,7 @@ These features are configurable at build time, allowing operators to enable or d
 Services are independently deployable, systemd-based components that provide specific Firebolt public or private API functionalities. The gateway routes requests to providers (Thunder plugins, HTTP/WS services) through pluggable **brokers**.
 
 **Highlights**
-- **Rust, no runtime**: small footprint, memory‑safe
+- **Rust**: Memory Safety, Concurrency without data races using async/await, Developer Productivity, Deterministic behavior and Better long-term maintainability. No "mystery crashes"
 - **Extensible**: load device/operator‑specific extensions
 - **Brokers**: Thunder (default), WebSocket, HTTP
 - **Config‑driven**: device/app/extension manifests
