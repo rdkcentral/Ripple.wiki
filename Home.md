@@ -1,4 +1,4 @@
-# Ripple (Firebolt Gateway)
+# Ripple (Firebolt Gateway) - WIP
 
 > **Open‑source, Rust‑based application gateway for RDK video devices** — discover, launch, and manage apps via the Firebolt API, with a modular extension model.
 
