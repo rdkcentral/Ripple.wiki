@@ -14,6 +14,7 @@ graph TB
 
     subgraph "Ripple Core"
         direction TB
+        CM[Configuration Manager]
         
         subgraph "Gateway Layer"
             GW[Gateway Server]
@@ -41,7 +42,6 @@ graph TB
         end
         
         SC[Service Controller]
-        CM[Configuration Manager]
     end
 
     subgraph "Backend Services"
