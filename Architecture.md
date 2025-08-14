@@ -37,11 +37,12 @@ graph TB
             end
         end
 
-        subgraph "Protocol Handling"
+        subgraph "Endpoint Routing"
             direction LR
             EB[Endpoint Broker]
             subgraph "Protocol Brokers"
                 TB[Thunder Broker]
+                SB[Service Broker]
                 WB[WebSocket Broker]
                 HB[HTTP Broker]
             end
@@ -52,7 +53,6 @@ graph TB
             subgraph "Service Controller Components"
                 SC[Service Controller]
                 SR[Service Registry]
-                SB[Service Broker]
             end
         end
     end
@@ -84,19 +84,19 @@ graph TB
     RR --> RE
     RE --> SC
     SC --> SR
-    SR --> SB
 
-    %% Protocol Flow
+    %% Endpoint Routing Flow
     RE --> EB
     EB --> TB
+    EB --> SB
     EB --> WB
     EB --> HB
 
     %% Backend Connections
     TB <--> TS
+    SB <--> OS
     WB <--> WS
     HB <--> HS
-    SB <--> OS
 
     %% Configuration Flow
     RR --> CM
@@ -153,23 +153,23 @@ Key Components:
     - **Permission Authorization**: Manages API access permissions
     - **UserGrants**: Handles user-specific permissions and grants
 
-- **Protocol Handling**:
-  - **Endpoint Broker**: Central routing for protocol-specific communication
+- **Endpoint Routing**:
+  - **Endpoint Broker**: Central routing component for all protocol-specific communication
   - **Protocol Brokers**:
     - **Thunder Broker**: Handles Thunder protocol communication
+    - **Service Broker**: Thunder-based broker for operator services (BYOS)
     - **WebSocket Broker**: Manages WebSocket connections
     - **HTTP Broker**: Handles HTTP/REST communication
 
 - **Service Management**:
   - **Service Controller**: Orchestrates service management and communication, interacts directly with Gateway Server
-  - **Service Registry**: Maintains catalog of available services and capabilities
-  - **Service Broker**: Handles service discovery and routing
+  - **Service Registry**: Maintains catalog of available services and their capabilities
 
 - **Backend Services**:
   - **Thunder Services**: Native device services via Thunder protocol
   - **WebSocket Services**: Real-time communication services
   - **HTTP Services**: RESTful services
-  - **Operator Service**: BYOS (Bring Your Own Service) implementation from operators
+  - **Operator Service**: BYOS (Bring Your Own Service) implementation from operators, accessed via Service Broker
 
 ### Boot Process
 1. **Initialization**: Gateway Main starts and loads configuration
