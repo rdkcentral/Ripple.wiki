@@ -8,45 +8,45 @@ Ripple sits between Firebolt apps and platform providers, translating API calls 
 
 ```mermaid
 graph TB
-    %% Force Client Layer to center by adding invisible nodes
-    subgraph "Client Layer" 
-        spacerL[ ]---FA[Firebolt Apps]---spacerR[ ]
-        style spacerL fill:none,stroke:none
-        style spacerR fill:none,stroke:none
+    subgraph "Applications"
+        FA[Firebolt Apps]
     end
 
     subgraph "Ripple Core"
-        subgraph "Gateway"
+        subgraph "Entry Layer"
             GW[Gateway Server]
             CM[Configuration Manager]
         end
-        
-        subgraph "Application Control"
-            ASM[AppSessionManager]
-            ALM[AppLifecycleManager]
-            AE[AppEvents]
-        end
-        
-        subgraph "Request Pipeline"
-            RR[RpcRouter]
-            OV[OpenRPCValidator]
-            RE[RuleEngine]
-        end
-        
-        subgraph "Security"
-            PA[Permission Authorization]
-            UG[UserGrants]
-        end
-        
-        subgraph "Service Control"
-            SC[Service Controller]
-            SR[Service Registry]
+
+        subgraph "Control Layer" 
+            subgraph "Application Control"
+                ASM[AppSessionManager]
+                ALM[AppLifecycleManager]
+                AE[AppEvents]
+            end
+
+            subgraph "Security"
+                PA[Permission Authorization]
+                UG[UserGrants]
+            end
         end
 
-        subgraph "Endpoint Routing"
+        subgraph "Processing Layer"
+            subgraph "Request Processing"
+                RR[RpcRouter]
+                OV[OpenRPCValidator]
+                RE[RuleEngine]
+            end
+
+            subgraph "Service Control"
+                SC[Service Controller]
+                SR[Service Registry]
+            end
+        end
+
+        subgraph "Protocol Layer"
             EB[Endpoint Broker]
-            subgraph "Protocol Brokers"
-                direction TB
+            subgraph "Protocol Handlers"
                 TB[Thunder Broker]
                 SB[Service Broker]
                 WB[WebSocket Broker]
@@ -55,52 +55,58 @@ graph TB
         end
     end
 
-    subgraph "Backend Layer"
-        direction TB
+    subgraph "Services"
         TS[Thunder Services]
         OS[Operator Service]
         WS[WebSocket Services]
         HS[HTTP Services]
     end
 
-    %% Client Connections
+    %% Entry Connections
     FA <-->|JSON-RPC/WS| GW
+    GW --- CM
 
-    %% Gateway Flows
-    GW --> CM
-    GW --> ASM
-    GW <--> SC
+    %% Control Layer Flows
+    GW --> ASM --> ALM --> AE
+    GW --> PA --> UG
 
-    %% App Control Flow
-    ASM --> ALM
-    ALM --> AE
-
-    %% Request Pipeline
+    %% Processing Layer Flows
     GW --> RR
     RR --> OV
     RR --> RE
-    RR --> PA
-
-    %% Security Flow
-    PA --> UG
-
-    %% Service Control Flow
-    RE --> SC
+    RR --> SC
     SC --> SR
 
-    %% Routing Flow
+    %% Protocol Layer Flows
     RE --> EB
     EB --> TB & SB & WB & HB
 
-    %% Backend Connections
+    %% Service Connections
     TB <-.->|Thunder| TS
-    SB <-.->|WebSocket| OS
+    SB <-.->|Thunder| OS
     WB <-.->|WebSocket| WS
     HB <-.->|HTTP| HS
 
     %% Styling
-    classDef client fill:#fce4ec,stroke:#880e4f
-    classDef gateway fill:#e8f5e9,stroke:#2e7d32
+    classDef app fill:#fce4ec,stroke:#880e4f
+    classDef entry fill:#e8f5e9,stroke:#2e7d32
+    classDef control fill:#f3e5f5,stroke:#4a148c
+    classDef processing fill:#fff3e0,stroke:#f57f17
+    classDef protocol fill:#e3f2fd,stroke:#1565c0
+    classDef services fill:#f1f8e9,stroke:#33691e
+
+    %% Style Applications
+    class FA app
+    %% Style Entry Layer
+    class GW,CM entry
+    %% Style Control Layer
+    class ASM,ALM,AE,PA,UG control
+    %% Style Processing Layer
+    class RR,OV,RE,SC,SR processing
+    %% Style Protocol Layer
+    class EB,TB,SB,WB,HB protocol
+    %% Style Services
+    class TS,OS,WS,HS services
     classDef control fill:#f3e5f5,stroke:#4a148c
     classDef pipeline fill:#fff3e0,stroke:#f57f17
     classDef security fill:#ffebee,stroke:#c62828
