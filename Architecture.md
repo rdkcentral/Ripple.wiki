@@ -34,14 +34,18 @@ graph TB
             UG[UserGrants]
         end
         
-        subgraph "Broker Layer"
-            TB[Thunder Broker]
-            WB[WebSocket Broker]
-            HB[HTTP Broker]
+        subgraph "Protocol Broker Layer"
             EB[Endpoint Broker]
+            subgraph "Protocol Handlers"
+                TB[Thunder Broker]
+                WB[WebSocket Broker]
+                HB[HTTP Broker]
+            end
         end
         
-        SC[Service Controller]
+        subgraph "Service Broker Layer"
+            SC[Service Controller]
+        end
     end
 
     subgraph "Backend Services"
@@ -59,29 +63,29 @@ graph TB
     %% Processing Layer Connections
     GW --> RR
     RR --> OV
-    RR --> RE
     
     %% Security Layer Connections
     RR --> PA
     PA --> UG
     
-    %% Broker Layer Connections
+    %% Service Flow
     RR --> RE
     RE --> SC
-    SC <--> EB
-    EB <--> TB
-    EB <--> WB
-    EB <--> HB
+    
+    %% Protocol Broker Flow
+    RE --> EB
+    EB --> TB
+    EB --> WB
+    EB --> HB
     
     %% Backend Connections
     TB <--> TS
     WB <--> WS
     HB <--> HS
     
-    %% Core Component Connections
+    %% Configuration Connections
     RR --> CM
     CM --> SC
-    RE --> CM
 
     classDef core fill:#e1f5fe,stroke:#01579b
     classDef broker fill:#fff3e0,stroke:#ff6f00
