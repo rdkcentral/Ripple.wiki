@@ -117,7 +117,7 @@ Handles event subscriptions and transformations:
 ```
 
 ### Set, Get and Event Example
-```
+```json
     "localization.preferredAudioLanguages": {
       "alias": "org.rdk.UserSettings.getPreferredAudioLanguages",
       "transform": {
