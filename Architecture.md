@@ -15,15 +15,14 @@ graph TB
     subgraph "Ripple Core"
         direction TB
         GW[Gateway Server]
-        RM[Connection Management & RPC Router]
+        RR[RpcRouter]
         subgraph "Broker Layer"
             TB[Thunder Broker]
             WB[WebSocket Broker]
             HB[HTTP Broker]
             EB[Endpoint Broker]
         end
-        SM[Service Manager]
-        EM[Extension Manager]
+        SC[Service Controller]
         CM[Configuration Manager]
     end
 
@@ -31,12 +30,11 @@ graph TB
         TS[Thunder Services]
         WS[WebSocket Services]
         HS[HTTP Services]
-        ES[Extension Services]
     end
 
     FA <-->|JSON-RPC/WS| GW
-    GW <--> RM
-    RM <--> EB
+    GW <--> RR
+    RR <--> EB
     
     EB <--> TB
     EB <--> WB
@@ -46,29 +44,26 @@ graph TB
     WB <--> WS
     HB <--> HS
     
-    EM --> ES
-    SM --> EB
-    CM --> RM
-    CM --> SM
-    CM --> EM
+    SC --> EB
+    RR --> CM
+    CM --> SC
 
     classDef core fill:#e1f5fe,stroke:#01579b
     classDef broker fill:#fff3e0,stroke:#ff6f00
     classDef backend fill:#f1f8e9,stroke:#33691e
     classDef apps fill:#fce4ec,stroke:#880e4f
     
-    class GW,RM,SM,EM,CM core
+    class GW,RR,SC,CM core
     class TB,WB,HB,EB broker
-    class TS,WS,HS,ES backend
+    class TS,WS,HS backend
     class FA apps
 ```
 
 Key Components:
 - **Gateway Server**: Manages WebSocket connections and JSON-RPC communication with Firebolt apps
-- **Request Manager**: Handles request validation, routing, and response management
+- **RpcRouter**: Routes and validates JSON-RPC requests to appropriate handlers
 - **Broker Layer**: Provides protocol-specific communication handlers
-- **Service Manager**: Manages service lifecycle and communication
-- **Extension Manager**: Handles extension loading and lifecycle
+- **Service Controller**: Manages service lifecycle and communication
 - **Configuration Manager**: Manages system configuration and manifests
 
 ### Boot Process
