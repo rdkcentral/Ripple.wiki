@@ -53,10 +53,6 @@ graph TB
                 SC[Service Controller]
                 SR[Service Registry]
                 SB[Service Broker]
-                OS[Operator Service]
-            end
-            subgraph "Service Gateway"
-                GS[Gateway Service]
             end
         end
     end
@@ -66,6 +62,7 @@ graph TB
         TS[Thunder Services]
         WS[WebSocket Services]
         HS[HTTP Services]
+        OS[Operator Service]
     end
 
     %% App Flow
@@ -73,6 +70,9 @@ graph TB
     GW --> ASM
     ASM --> ALM
     ALM --> AE
+
+    %% Gateway-Service Interaction
+    GW <--> SC
 
     %% Request Processing Flow
     GW --> RR
@@ -85,8 +85,6 @@ graph TB
     RE --> SC
     SC --> SR
     SR --> SB
-    SB --> OS
-    OS --> GS
 
     %% Protocol Flow
     RE --> EB
@@ -98,6 +96,7 @@ graph TB
     TB <--> TS
     WB <--> WS
     HB <--> HS
+    SB <--> OS
 
     %% Configuration Flow
     RR --> CM
@@ -162,11 +161,15 @@ Key Components:
     - **HTTP Broker**: Handles HTTP/REST communication
 
 - **Service Management**:
-  - **Service Controller**: Orchestrates service management and communication
+  - **Service Controller**: Orchestrates service management and communication, interacts directly with Gateway Server
   - **Service Registry**: Maintains catalog of available services and capabilities
   - **Service Broker**: Handles service discovery and routing
-  - **Operator Service**: Manages operator-specific service configurations
-  - **Gateway Service**: Provides interface for external service communication
+
+- **Backend Services**:
+  - **Thunder Services**: Native device services via Thunder protocol
+  - **WebSocket Services**: Real-time communication services
+  - **HTTP Services**: RESTful services
+  - **Operator Service**: BYOS (Bring Your Own Service) implementation from operators
 
 ### Boot Process
 1. **Initialization**: Gateway Main starts and loads configuration
