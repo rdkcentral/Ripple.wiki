@@ -32,18 +32,18 @@ Defines available service endpoints:
 
 #### WebSocket Endpoint
 ```json
-"asSocket": {
+"XYZ_Socket": {
   "protocol": "websocket",
-  "url": "ws://127.0.0.1:9005/as",
+  "url": "ws://127.0.0.1:9005/xyz",
   "jsonrpc": false
 }
 ```
 
 #### HTTP Endpoint
 ```json
-"asHttp": {
+"XYZ_Http": {
   "protocol": "http",
-  "url": "http://127.0.0.1:9005/as",
+  "url": "http://127.0.0.1:9005/xyz",
   "jsonrpc": true
 }
 ```
