@@ -8,7 +8,7 @@
   - [[Architecture]]
   - [[Ripple SDK]]
   - [[Manifests]]
-  - [[Brokers & Rules (jq)]]
+  - [[Brokers and Rules System]]
 - **Operate**
   - [[Debugging]]
   - [[Troubleshooting]]
