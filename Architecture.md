@@ -114,6 +114,31 @@ graph LR
 - Event subscription management
 - Error handling and fallbacks
 
+## Runtime Components
+- **Gateway Main**: 
+  - Core process that starts services
+  - Loads and manages extensions
+  - Coordinates system components
+  
+
+- **Extensions**: 
+  - Implement device/operator logic through contracts
+  - Provide modular functionality
+  - Enable platform customization
+  - _Note: Extensions will be deprecated in future versions and replaced with Extension as Service._
+
+- **IEC (Inter-Extension Communication)**: 
+  - Enables typed requests/events between extensions
+  - Manages extension dependencies
+  - Coordinates extension interactions
+  - _Note: IEC will be deprecated in future versions and replaced with Service Messages._
+  
+- **Manifests**: 
+  - Define bootstrap configurations
+  - Specify device capabilities
+  - List available applications
+  - Configure extension parameters
+
 ## Service Architecture
 
 ### Service Controller
@@ -145,30 +170,5 @@ graph LR
 Ripple supports dynamic service integration through its BYOS (Bring Your Own Service) architecture, allowing operators to extend the platform with their own services and functionality. This enables custom implementations while maintaining standardization and security.
 
 [Learn more about BYOS](./architecture/BYOS.md)
-
-## Runtime Components
-- **Gateway Main**: 
-  - Core process that starts services
-  - Loads and manages extensions
-  - Coordinates system components
-  
-
-- **Extensions**: 
-  - Implement device/operator logic through contracts
-  - Provide modular functionality
-  - Enable platform customization
-  - _Note: Extensions will be deprecated in future versions and replaced with Extension as Service._
-
-- **IEC (Inter-Extension Communication)**: 
-  - Enables typed requests/events between extensions
-  - Manages extension dependencies
-  - Coordinates extension interactions
-  - _Note: IEC will be deprecated in future versions and replaced with Service Messages._
-  
-- **Manifests**: 
-  - Define bootstrap configurations
-  - Specify device capabilities
-  - List available applications
-  - Configure extension parameters
 
 See also: [[Manifests]], [[Brokers and Rules System]], [[Bring Your Own Service|BYOS]].
