@@ -18,12 +18,12 @@ BYOS allows third-party services to:
 sequenceDiagram
     participant S as Service
     participant R as Ripple
-    participant RM as Rule Manager
+    participant RM as RuleEngine
     
     S->>R: Register(capabilities)
     R->>S: Challenge
     S->>R: AuthResponse
-    R->>RM: Validate Capabilities
+    R->>RM: Validate Rules
     RM->>R: Validation Result
     R->>S: Registration Complete
 ```
