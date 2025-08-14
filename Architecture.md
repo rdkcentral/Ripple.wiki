@@ -221,7 +221,6 @@ Key Components:
   - Connection establishment with backends
   - Connection health monitoring
   - Automatic reconnection
-  - Load balancing
 
 ### Function Routing
 1. Request arrives at Gateway
