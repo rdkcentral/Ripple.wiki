@@ -105,7 +105,7 @@ The Thunder Broker implements comprehensive error handling:
 
 ## Best Practices
 
-1. Always check plugin activation before sending requests
+1. Make sure that the plugin is activated before sending requests
 2. Implement proper error handling
 3. Clean up subscriptions when no longer needed
 4. Monitor connection health
