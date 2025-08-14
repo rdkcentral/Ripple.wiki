@@ -75,18 +75,13 @@ Example configuration:
 5. Routes request to the endpoint
 6. Returns response to client (with any response transformations applied)
 
-## Error Handling
 
-The Endpoint Broker includes robust error handling:
-- Connection failures
-- Invalid endpoint configurations
-- Request timeouts
-- Response validation
 
-## Best Practices
+## See also
 
-1. Always specify protocol and URL for endpoints
-2. Use method patterns to route similar requests to the same endpoint
-3. Configure appropriate timeouts for each endpoint type
-4. Implement proper error handling in transformations
-5. Use workflow endpoints for complex aggregations
+- [Thunder Broker](./ThunderBroker)
+- [Ripple Common Rules](./RippleCommonRules)
+
+
+
+

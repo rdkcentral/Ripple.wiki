@@ -196,4 +196,8 @@ Handles event subscriptions and transformations:
    - Validate inputs
    - Sanitize outputs
    - Handle sensitive data
-   - Implement access controls
+
+## See also
+
+- [Endpoint Broker](./EndpointBroker)
+- [Thunder Broker](./ThunderBroker)
