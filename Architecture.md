@@ -8,8 +8,11 @@ Ripple sits between Firebolt apps and platform providers, translating API calls 
 
 ```mermaid
 graph TB
+    %% Force Client Layer to center by adding invisible nodes
     subgraph "Client Layer" 
-        FA[Firebolt Apps]
+        spacerL[ ]---FA[Firebolt Apps]---spacerR[ ]
+        style spacerL fill:none,stroke:none
+        style spacerR fill:none,stroke:none
     end
 
     subgraph "Ripple Core"
