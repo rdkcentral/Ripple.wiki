@@ -4,6 +4,73 @@ Ripple sits between Firebolt apps and platform providers, translating API calls 
 
 ## High-Level Architecture
 
+### System Overview
+
+```mermaid
+graph TB
+    subgraph Applications
+        FA[Firebolt Apps]
+    end
+
+    subgraph "Ripple Core"
+        direction TB
+        GW[Gateway Server]
+        RM[Request Manager]
+        subgraph "Broker Layer"
+            TB[Thunder Broker]
+            WB[WebSocket Broker]
+            HB[HTTP Broker]
+            EB[Endpoint Broker]
+        end
+        SM[Service Manager]
+        EM[Extension Manager]
+        CM[Configuration Manager]
+    end
+
+    subgraph "Backend Services"
+        TS[Thunder Services]
+        WS[WebSocket Services]
+        HS[HTTP Services]
+        ES[Extension Services]
+    end
+
+    FA <-->|JSON-RPC/WS| GW
+    GW <--> RM
+    RM <--> EB
+    
+    EB <--> TB
+    EB <--> WB
+    EB <--> HB
+    
+    TB <--> TS
+    WB <--> WS
+    HB <--> HS
+    
+    EM --> ES
+    SM --> EB
+    CM --> RM
+    CM --> SM
+    CM --> EM
+
+    classDef core fill:#e1f5fe,stroke:#01579b
+    classDef broker fill:#fff3e0,stroke:#ff6f00
+    classDef backend fill:#f1f8e9,stroke:#33691e
+    classDef apps fill:#fce4ec,stroke:#880e4f
+    
+    class GW,RM,SM,EM,CM core
+    class TB,WB,HB,EB broker
+    class TS,WS,HS,ES backend
+    class FA apps
+```
+
+Key Components:
+- **Gateway Server**: Manages WebSocket connections and JSON-RPC communication with Firebolt apps
+- **Request Manager**: Handles request validation, routing, and response management
+- **Broker Layer**: Provides protocol-specific communication handlers
+- **Service Manager**: Manages service lifecycle and communication
+- **Extension Manager**: Handles extension loading and lifecycle
+- **Configuration Manager**: Manages system configuration and manifests
+
 ### Boot Process
 1. **Initialization**: Gateway Main starts and loads configuration
 2. **Service Loading**: Core services are initialized
