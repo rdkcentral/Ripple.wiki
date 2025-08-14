@@ -12,6 +12,37 @@ Ripple sits between Firebolt apps and platform providers, translating API calls 
 5. **Broker Initialization**: Communication brokers are established
 6. **Gateway Server Start**: WebSocket server begins accepting connections
 
+### Firebolt Gateway WebSocket Server
+- Manages WebSocket connections from Firebolt applications
+- Handles connection lifecycle (connect, authenticate, disconnect)
+- Maintains session state for each connected application
+- Processes incoming JSON-RPC requests
+- Routes responses and events back to applications
+
+### Connection Management
+- **Application Connections**: 
+  - Authentication and authorization
+  - Session tracking
+  - Connection pooling
+  - Event subscription management
+- **Service Connections**:
+  - Connection establishment with backends
+  - Connection health monitoring
+  - Automatic reconnection
+  - Load balancing
+
+### Function Routing
+1. Request arrives at Gateway
+2. Request is validated and authenticated
+3. Function name is matched against routing rules
+4. Request is forwarded to appropriate handler
+5. Handler processes request through relevant broker
+6. Response is transformed and returned
+
+## Broker Architecture and Request Routing
+
+Ripple uses a sophisticated broker system to route requests from Firebolt applications to appropriate backend providers based on configured rules.
+
 ```mermaid
 graph LR
     A1[Firebolt App 1]
@@ -51,32 +82,37 @@ graph LR
     B3---P3
 ```
 
-### Firebolt Gateway WebSocket Server
-- Manages WebSocket connections from Firebolt applications
-- Handles connection lifecycle (connect, authenticate, disconnect)
-- Maintains session state for each connected application
-- Processes incoming JSON-RPC requests
-- Routes responses and events back to applications
+### Broker Types
+1. **Thunder Broker**:
+   - Manages WebSocket connections to Thunder plugins
+   - Handles request/response cycles
+   - Manages event subscriptions
+   - Provides connection pooling
 
-### Connection Management
-- **Application Connections**: 
-  - Authentication and authorization
-  - Session tracking
-  - Connection pooling
-  - Event subscription management
-- **Service Connections**:
-  - Connection establishment with backends
-  - Connection health monitoring
-  - Automatic reconnection
-  - Load balancing
+2. **WebSocket Broker**:
+   - Handles persistent WebSocket connections
+   - Manages real-time event streaming
+   - Provides bi-directional communication
 
-### Function Routing
-1. Request arrives at Gateway
-2. Request is validated and authenticated
-3. Function name is matched against routing rules
-4. Request is forwarded to appropriate handler
-5. Handler processes request through relevant broker
+3. **HTTP Broker**:
+   - Manages REST API communications
+   - Handles request/response transformations
+   - Supports various authentication methods
+
+### Request Flow
+1. Firebolt app sends request to Gateway
+2. Gateway matches request against rules
+3. Request is routed to appropriate broker
+4. Broker transforms request if needed
+5. Request is sent to provider
 6. Response is transformed and returned
+
+### Rule-Based Routing
+- Rules defined in configuration files
+- Method patterns determine routing
+- Support for request/response transformations
+- Event subscription management
+- Error handling and fallbacks
 
 ## Service Architecture
 
@@ -104,6 +140,12 @@ graph LR
 ## Service Interaction
 ![Service Interactions](images/Service-interactions.png)
 
+## Service Extensibility
+
+Ripple supports dynamic service integration through its BYOS (Bring Your Own Service) architecture, allowing operators to extend the platform with their own services and functionality. This enables custom implementations while maintaining standardization and security.
+
+[Learn more about BYOS](./architecture/BYOS.md)
+
 ## Runtime Components
 - **Gateway Main**: 
   - Core process that starts services
@@ -126,4 +168,4 @@ graph LR
   - List available applications
   - Configure extension parameters
 
-See also: [[Manifests]], [[Brokers and Rules System]].
+See also: [[Manifests]], [[Brokers and Rules System]], [[Bring Your Own Service|BYOS]].

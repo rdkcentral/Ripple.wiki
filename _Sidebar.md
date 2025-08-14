@@ -7,6 +7,7 @@
 - **Design**
   - [[Architecture]]
   - [[Brokers and Rules System]]
+  - [[Bring Your Own Service|BYOS]]
   - [[Ripple SDK]]
   - [[Manifests]]
 - **Operate**
