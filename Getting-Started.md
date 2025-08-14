@@ -111,8 +111,6 @@ Ensure your development machine and the target device have bidirectional network
 
 - Set up [[Debugging]] with VS Code and LLDB
 - Explore the [[Brokers and Rules System]]
-- Learn about [[Service Development]]
-- Review [[Security Guidelines]]
 
 ## Troubleshooting
 
