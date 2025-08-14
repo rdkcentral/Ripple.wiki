@@ -1,6 +1,16 @@
 # Architecture
 
-Ripple sits between Firebolt apps and platform providers, translating API calls and enforcing capabilities and grants.
+Ripple sits between Firebolt apps and platform providers, translating API calls and enforcing capabilities and grants. It serves as a middleware layer that manages communication, security, and functionality routing between applications and various backend services.
+
+## High-Level Architecture
+
+### Boot Process
+1. **Initialization**: Gateway Main starts and loads configuration
+2. **Service Loading**: Core services are initialized
+3. **Extension Loading**: Device and operator extensions are loaded
+4. **Manifest Processing**: Configuration manifests are parsed and applied
+5. **Broker Initialization**: Communication brokers are established
+6. **Gateway Server Start**: WebSocket server begins accepting connections
 
 ```mermaid
 graph LR
@@ -40,13 +50,80 @@ graph LR
     B2---P2
     B3---P3
 ```
+
+### Firebolt Gateway WebSocket Server
+- Manages WebSocket connections from Firebolt applications
+- Handles connection lifecycle (connect, authenticate, disconnect)
+- Maintains session state for each connected application
+- Processes incoming JSON-RPC requests
+- Routes responses and events back to applications
+
+### Connection Management
+- **Application Connections**: 
+  - Authentication and authorization
+  - Session tracking
+  - Connection pooling
+  - Event subscription management
+- **Service Connections**:
+  - Connection establishment with backends
+  - Connection health monitoring
+  - Automatic reconnection
+  - Load balancing
+
+### Function Routing
+1. Request arrives at Gateway
+2. Request is validated and authenticated
+3. Function name is matched against routing rules
+4. Request is forwarded to appropriate handler
+5. Handler processes request through relevant broker
+6. Response is transformed and returned
+
+## Service Architecture
+
+### Service Controller
+- Manages service lifecycle
+- Handles service registration/deregistration
+- Monitors service health
+- Manages service configuration
+- Coordinates service updates
+
+### Service Registry
+- Maintains catalog of available services
+- Tracks service endpoints and capabilities
+- Manages service dependencies
+- Provides service discovery
+- Updates service status
+
+### Service API Routing
+- Routes requests to appropriate services
+- Handles service versioning
+- Manages API transformations
+- Implements fallback logic
+- Provides error handling
+
 ## Service Interaction
 ![Service Interactions](images/Service-interactions.png)
 
-## Runtime pieces
-- **Gateway Main**: starts services, loads extensions
-- **Extensions**: device/operator logic implementing **contracts**
-- **IEC**: inter‑extension comms via typed requests/events
-- **Manifests**: bootstrap configs (device, app library, extension list)
+## Runtime Components
+- **Gateway Main**: 
+  - Core process that starts services
+  - Loads and manages extensions
+  - Coordinates system components
+  
+- **Extensions**: 
+  - Implement device/operator logic through contracts
+  - Provide modular functionality
+  - Enable platform customization
+  
+- **IEC (Inter-Extension Communication)**: 
+  - Enables typed requests/events between extensions
+  - Manages extension dependencies
+  - Coordinates extension interactions
+  
+- **Manifests**: 
+  - Define bootstrap configurations
+  - Specify device capabilities
+  - List available applications
+  - Configure extension parameters
 
 See also: [[Manifests]], [[Brokers and Rules System]].
