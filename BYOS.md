@@ -77,4 +77,4 @@ sequenceDiagram
 - Fallback handling
 - Transform chains
 
-See also: [[Architecture]], [[Brokers and Rules System]], [[Service Development Guide]]
+See also: [[Architecture]], [[Brokers and Rules System]]
