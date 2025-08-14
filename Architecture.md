@@ -14,14 +14,32 @@ graph TB
 
     subgraph "Ripple Core"
         direction TB
-        GW[Gateway Server]
-        RR[RpcRouter]
+        
+        subgraph "Gateway Layer"
+            GW[Gateway Server]
+            ASM[AppSessionManager]
+            ALM[AppLifecycleManager]
+            AE[AppEvents]
+        end
+        
+        subgraph "Processing Layer"
+            RR[RpcRouter]
+            OV[OpenRPCValidator]
+            RE[RuleEngine]
+        end
+        
+        subgraph "Security Layer"
+            PA[Permission Authorization]
+            UG[UserGrants]
+        end
+        
         subgraph "Broker Layer"
             TB[Thunder Broker]
             WB[WebSocket Broker]
             HB[HTTP Broker]
             EB[Endpoint Broker]
         end
+        
         SC[Service Controller]
         CM[Configuration Manager]
     end
@@ -32,39 +50,78 @@ graph TB
         HS[HTTP Services]
     end
 
+    %% Gateway Layer Connections
     FA <-->|JSON-RPC/WS| GW
-    GW <--> RR
-    RR <--> EB
+    GW --> ASM
+    ASM --> ALM
+    ALM --> AE
     
+    %% Processing Layer Connections
+    GW --> RR
+    RR --> OV
+    RR --> RE
+    
+    %% Security Layer Connections
+    RR --> PA
+    PA --> UG
+    
+    %% Broker Layer Connections
+    RR <--> EB
     EB <--> TB
     EB <--> WB
     EB <--> HB
     
+    %% Backend Connections
     TB <--> TS
     WB <--> WS
     HB <--> HS
     
+    %% Core Component Connections
     SC --> EB
     RR --> CM
     CM --> SC
+    RE --> CM
 
     classDef core fill:#e1f5fe,stroke:#01579b
     classDef broker fill:#fff3e0,stroke:#ff6f00
     classDef backend fill:#f1f8e9,stroke:#33691e
     classDef apps fill:#fce4ec,stroke:#880e4f
+    classDef security fill:#ffebee,stroke:#c62828
+    classDef gateway fill:#e8f5e9,stroke:#2e7d32
+    classDef processing fill:#fff3e0,stroke:#f57f17
     
-    class GW,RR,SC,CM core
+    class GW,ASM,ALM,AE gateway
+    class RR,OV,RE processing
+    class PA,UG security
     class TB,WB,HB,EB broker
+    class SC,CM core
     class TS,WS,HS backend
     class FA apps
 ```
 
 Key Components:
-- **Gateway Server**: Manages WebSocket connections and JSON-RPC communication with Firebolt apps
-- **RpcRouter**: Routes and validates JSON-RPC requests to appropriate handlers
-- **Broker Layer**: Provides protocol-specific communication handlers
-- **Service Controller**: Manages service lifecycle and communication
-- **Configuration Manager**: Manages system configuration and manifests
+- **Gateway Layer**:
+  - **Gateway Server**: Manages WebSocket connections and JSON-RPC communication
+  - **AppSessionManager**: Handles app session state and management
+  - **AppLifecycleManager**: Controls application lifecycle states
+  - **AppEvents**: Manages application event handling and distribution
+
+- **Processing Layer**:
+  - **RpcRouter**: Routes and validates JSON-RPC requests
+  - **OpenRPCValidator**: Validates requests against OpenRPC specifications
+  - **RuleEngine**: Processes and applies routing and transformation rules
+
+- **Security Layer**:
+  - **Permission Authorization**: Manages API access permissions
+  - **UserGrants**: Handles user-specific permissions and grants
+
+- **Broker Layer**:
+  - **Endpoint Broker**: Central routing for all protocol-specific brokers
+  - **Thunder/WebSocket/HTTP Brokers**: Protocol-specific handlers
+
+- **Core Services**:
+  - **Service Controller**: Manages service lifecycle and communication
+  - **Configuration Manager**: Manages system configuration and manifests
 
 ### Boot Process
 1. **Initialization**: Gateway Main starts and loads configuration
