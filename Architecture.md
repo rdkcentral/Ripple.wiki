@@ -14,10 +14,10 @@ graph TB
 
     subgraph "Ripple Core"
         direction TB
-        CM[Configuration Manager]
         
         subgraph "Gateway Layer"
             GW[Gateway Server]
+            CM[Configuration Manager]
             ASM[AppSessionManager]
             ALM[AppLifecycleManager]
             AE[AppEvents]
