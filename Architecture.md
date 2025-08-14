@@ -16,76 +16,109 @@ graph TB
         direction TB
         
         subgraph "Gateway Layer"
+            direction LR
             GW[Gateway Server]
             CM[Configuration Manager]
-            ASM[AppSessionManager]
-            ALM[AppLifecycleManager]
-            AE[AppEvents]
+            subgraph "App Management"
+                ASM[AppSessionManager]
+                ALM[AppLifecycleManager]
+                AE[AppEvents]
+            end
         end
         
-        subgraph "Processing Layer"
+        subgraph "Request Processing"
+            direction LR
             RR[RpcRouter]
             OV[OpenRPCValidator]
             RE[RuleEngine]
+            subgraph "Security"
+                PA[Permission Authorization]
+                UG[UserGrants]
+            end
         end
-        
-        subgraph "Security Layer"
-            PA[Permission Authorization]
-            UG[UserGrants]
-        end
-        
-        subgraph "Protocol Broker Layer"
+
+        subgraph "Protocol Handling"
+            direction LR
             EB[Endpoint Broker]
-            subgraph "Protocol Handlers"
+            subgraph "Protocol Brokers"
                 TB[Thunder Broker]
                 WB[WebSocket Broker]
                 HB[HTTP Broker]
             end
         end
         
-        subgraph "Service Broker Layer"
-            SC[Service Controller]
+        subgraph "Service Management"
+            direction LR
+            subgraph "Service Controller Components"
+                SC[Service Controller]
+                SR[Service Registry]
+                SB[Service Broker]
+                OS[Operator Service]
+            end
+            subgraph "Service Gateway"
+                GS[Gateway Service]
+            end
         end
     end
 
     subgraph "Backend Services"
+        direction LR
         TS[Thunder Services]
         WS[WebSocket Services]
         HS[HTTP Services]
     end
 
-    %% Gateway Layer Connections
+    %% App Flow
     FA <-->|JSON-RPC/WS| GW
     GW --> ASM
     ASM --> ALM
     ALM --> AE
-    
-    %% Processing Layer Connections
+
+    %% Request Processing Flow
     GW --> RR
     RR --> OV
-    
-    %% Security Layer Connections
     RR --> PA
     PA --> UG
-    
-    %% Service Flow
+
+    %% Service Control Flow
     RR --> RE
     RE --> SC
-    
-    %% Protocol Broker Flow
+    SC --> SR
+    SR --> SB
+    SB --> OS
+    OS --> GS
+
+    %% Protocol Flow
     RE --> EB
     EB --> TB
     EB --> WB
     EB --> HB
-    
+
     %% Backend Connections
     TB <--> TS
     WB <--> WS
     HB <--> HS
-    
-    %% Configuration Connections
+
+    %% Configuration Flow
     RR --> CM
     CM --> SC
+
+    classDef core fill:#e1f5fe,stroke:#01579b
+    classDef broker fill:#fff3e0,stroke:#ff6f00
+    classDef backend fill:#f1f8e9,stroke:#33691e
+    classDef apps fill:#fce4ec,stroke:#880e4f
+    classDef security fill:#ffebee,stroke:#c62828
+    classDef gateway fill:#e8f5e9,stroke:#2e7d32
+    classDef processing fill:#fff3e0,stroke:#f57f17
+    classDef service fill:#e3f2fd,stroke:#1565c0
+    
+    class GW,CM gateway
+    class RR,OV,RE processing
+    class PA,UG security
+    class TB,WB,HB,EB broker
+    class SC,SR,SB,OS,GS service
+    class TS,WS,HS backend
+    class FA apps
 
     classDef core fill:#e1f5fe,stroke:#01579b
     classDef broker fill:#fff3e0,stroke:#ff6f00
@@ -107,26 +140,33 @@ graph TB
 Key Components:
 - **Gateway Layer**:
   - **Gateway Server**: Manages WebSocket connections and JSON-RPC communication
-  - **AppSessionManager**: Handles app session state and management
-  - **AppLifecycleManager**: Controls application lifecycle states
-  - **AppEvents**: Manages application event handling and distribution
+  - **Configuration Manager**: Manages system configuration and manifests
+  - **App Management**:
+    - **AppSessionManager**: Handles app session state and management
+    - **AppLifecycleManager**: Controls application lifecycle states
+    - **AppEvents**: Manages application event handling and distribution
 
-- **Processing Layer**:
+- **Request Processing**:
   - **RpcRouter**: Routes and validates JSON-RPC requests
   - **OpenRPCValidator**: Validates requests against OpenRPC specifications
   - **RuleEngine**: Processes and applies routing and transformation rules
+  - **Security**:
+    - **Permission Authorization**: Manages API access permissions
+    - **UserGrants**: Handles user-specific permissions and grants
 
-- **Security Layer**:
-  - **Permission Authorization**: Manages API access permissions
-  - **UserGrants**: Handles user-specific permissions and grants
+- **Protocol Handling**:
+  - **Endpoint Broker**: Central routing for protocol-specific communication
+  - **Protocol Brokers**:
+    - **Thunder Broker**: Handles Thunder protocol communication
+    - **WebSocket Broker**: Manages WebSocket connections
+    - **HTTP Broker**: Handles HTTP/REST communication
 
-- **Broker Layer**:
-  - **Endpoint Broker**: Central routing for all protocol-specific brokers
-  - **Thunder/WebSocket/HTTP Brokers**: Protocol-specific handlers
-
-- **Core Services**:
-  - **Service Controller**: Manages service lifecycle and communication
-  - **Configuration Manager**: Manages system configuration and manifests
+- **Service Management**:
+  - **Service Controller**: Orchestrates service management and communication
+  - **Service Registry**: Maintains catalog of available services and capabilities
+  - **Service Broker**: Handles service discovery and routing
+  - **Operator Service**: Manages operator-specific service configurations
+  - **Gateway Service**: Provides interface for external service communication
 
 ### Boot Process
 1. **Initialization**: Gateway Main starts and loads configuration
