@@ -91,7 +91,7 @@ graph TB
 
     %% Backend Connections
     TB <-.->|Thunder| TS
-    SB <-.->|Thunder| OS
+    SB <-.->|WebSocket| OS
     WB <-.->|WebSocket| WS
     HB <-.->|HTTP| HS
 
