@@ -83,7 +83,7 @@ graph TB
 
     %% Service Connections
     TB <-.->|Thunder| TS
-    SB <-.->|Thunder| OS
+    SB <-.->|WebSocket| OS
     WB <-.->|WebSocket| WS
     HB <-.->|HTTP| HS
 
