@@ -182,7 +182,7 @@ Key Components:
   - **Endpoint Broker**: Central routing component for all protocol-specific communication
   - **Protocol Brokers**:
     - **Thunder Broker**: Handles Thunder protocol communication
-    - **Service Broker**: Thunder-based broker for operator services (BYOS)
+    - **Service Broker**: WebSocket based broker for operator services (BYOS)
     - **WebSocket Broker**: Manages WebSocket connections
     - **HTTP Broker**: Handles HTTP/REST communication
 
