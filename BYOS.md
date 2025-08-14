@@ -13,8 +13,10 @@ BYOS allows third-party services to:
 
 ## Service Integration Flow
 ### 1. Connection Phase
-URL ws://127.0.0.1:3474/?service_handshake=ripple:service:gateway:some_service_id
-
+URL 
+```
+ws://127.0.0.1:3474/?service_handshake=ripple:service:gateway:some_service_id
+```
 ### 2. Registration Phase (optional)
 ```mermaid
 sequenceDiagram
