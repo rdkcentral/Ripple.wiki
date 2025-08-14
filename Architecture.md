@@ -15,7 +15,7 @@ graph TB
     subgraph "Ripple Core"
         direction TB
         GW[Gateway Server]
-        RM[Request Manager]
+        RM[Connection Management & RPC Router]
         subgraph "Broker Layer"
             TB[Thunder Broker]
             WB[WebSocket Broker]
