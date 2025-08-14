@@ -66,7 +66,9 @@ graph TB
     PA --> UG
     
     %% Broker Layer Connections
-    RR <--> EB
+    RR --> RE
+    RE --> SC
+    SC <--> EB
     EB <--> TB
     EB <--> WB
     EB <--> HB
@@ -77,7 +79,6 @@ graph TB
     HB <--> HS
     
     %% Core Component Connections
-    SC --> EB
     RR --> CM
     CM --> SC
     RE --> CM
