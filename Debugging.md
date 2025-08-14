@@ -151,5 +151,5 @@ Ripple uses the following log levels:
 - [Rust Debugging Guide](https://rust-lldb.github.io/)
 - [VS Code Debugging Documentation](https://code.visualstudio.com/docs/editor/debugging)
 - [LLDB Tutorial](https://lldb.llvm.org/use/tutorial.html)
-- [[Ripple Architecture]] for component relationships
+- [[Architecture]] for component relationships
 - [[Testing]] for integration with test frameworks
