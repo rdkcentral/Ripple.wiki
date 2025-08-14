@@ -9,7 +9,7 @@
 
 ## Quick links
 - **Start here**: [[Getting Started]] · [[Developer Setup]]  
-- **Architecture**: [[Architecture]] · [Application Gateway](https://wiki.rdkcentral.com/display/RDK/Ripple+as+a+API+Gateway). [[Ripple-SDK]] · [[Manifests]] · [[Brokers and Rules System]]  
+- **Architecture**: [[Architecture]] ·[[Brokers and Rules System]] . [[Bring Your Own Service|BYOS]] . [Application Gateway](https://wiki.rdkcentral.com/display/RDK/Ripple+as+a+API+Gateway). [[Ripple-SDK]] · [[Manifests]]   
 - **Operate**: [[Debugging]] · [[Troubleshooting]] · [[FAQ]]  
 - **Project**: [[Release Notes]] · [[Roadmap]] · [[Contributing]]
 
