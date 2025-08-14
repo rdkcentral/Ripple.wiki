@@ -169,6 +169,6 @@ graph LR
 
 Ripple supports dynamic service integration through its BYOS (Bring Your Own Service) architecture, allowing operators to extend the platform with their own services and functionality. This enables custom implementations while maintaining standardization and security.
 
-Learn more about BYOS : [[Bring Your Own Service|BYOS]]
+Learn more about **BYOS** : [[Bring Your Own Service|BYOS]]
 
 See also: [[Manifests]], [[Brokers and Rules System]].
