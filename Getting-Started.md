@@ -114,7 +114,7 @@ Ensure your development machine and the target device have bidirectional network
 
 ## Troubleshooting
 
-Common issues and solutions are documented in our [[Troubleshooting Guide]].
+Common issues and solutions are documented in our [[Troubleshooting]] .
 
 For additional support:
 - Check the [GitHub Issues](https://github.com/rdkcentral/Ripple/issues)
