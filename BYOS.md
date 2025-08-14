@@ -35,7 +35,7 @@ sequenceDiagram
 - Negotiates protocol version (Optional)
 - Completes authentication (Optional)
 
-** Register Request **
+**Register Request**
  ```json
 {
   "jsonrpc": "2.0",
@@ -47,7 +47,7 @@ sequenceDiagram
 }
  ```
 
-** UnRegister Request **
+**UnRegister Request**
  ```json
 {
   "jsonrpc": "2.0",
@@ -61,7 +61,7 @@ sequenceDiagram
 The format of the serviceId URN is
 <ripple>:<service>:<gateway>:<service_id>
 
-** Response **
+**Response**
  ```json
 {
   "jsonrpc": "2.0",
