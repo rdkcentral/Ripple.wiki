@@ -70,8 +70,8 @@ Defines method routing and transformation rules.
 Maps Firebolt methods directly to backend methods:
 ```json
 "device.id": {
-  "endpoint": "extn",
-  "alias": "ripple:channel:distributor:eos"
+  "endpoint": "service",
+  "alias": "ripple:channel:service_provider_xyz:device_service"
 }
 ```
 
@@ -116,6 +116,29 @@ Handles event subscriptions and transformations:
 }
 ```
 
+### Set, Get and Event Example
+```
+    "localization.preferredAudioLanguages": {
+      "alias": "org.rdk.UserSettings.getPreferredAudioLanguages",
+      "transform": {
+        "response": "$function.return_or_else(.result | split(\",\"), [])"
+      }
+    },
+    "localization.setPreferredAudioLanguages": {
+      "alias": "org.rdk.UserSettings.setPreferredAudioLanguages",
+      "transform": {
+        "request": "{ preferredLanguages: (.value | join(\",\"))}",
+        "response": "$function.return_or_error(null, \"couldn't set preferred audio languages\")"
+      }
+    },
+    "localization.onPreferredAudioLanguagesChanged": {
+      "alias": "org.rdk.UserSettings.onPreferredAudioLanguagesChanged",
+      "transform": {
+        "event": "(.preferredLanguages | split(\",\"))",
+        "rpcv2_event": "{ \"preferredAudioLanguages\": $event }"
+      }
+    },
+```
 ## Transformations
 
 ### Request Transformations
