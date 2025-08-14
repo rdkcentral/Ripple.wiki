@@ -8,95 +8,111 @@ Ripple sits between Firebolt apps and platform providers, translating API calls 
 
 ```mermaid
 graph TB
-    subgraph Applications
+    subgraph "Client Layer" 
         FA[Firebolt Apps]
     end
 
     subgraph "Ripple Core"
-        direction TB
-        
-        subgraph "Gateway Layer"
-            direction LR
+        subgraph "Gateway"
             GW[Gateway Server]
             CM[Configuration Manager]
-            subgraph "App Management"
-                ASM[AppSessionManager]
-                ALM[AppLifecycleManager]
-                AE[AppEvents]
-            end
         end
         
-        subgraph "Request Processing"
-            direction LR
+        subgraph "Application Control"
+            ASM[AppSessionManager]
+            ALM[AppLifecycleManager]
+            AE[AppEvents]
+        end
+        
+        subgraph "Request Pipeline"
             RR[RpcRouter]
             OV[OpenRPCValidator]
             RE[RuleEngine]
-            subgraph "Security"
-                PA[Permission Authorization]
-                UG[UserGrants]
-            end
+        end
+        
+        subgraph "Security"
+            PA[Permission Authorization]
+            UG[UserGrants]
+        end
+        
+        subgraph "Service Control"
+            SC[Service Controller]
+            SR[Service Registry]
         end
 
         subgraph "Endpoint Routing"
-            direction LR
             EB[Endpoint Broker]
             subgraph "Protocol Brokers"
+                direction TB
                 TB[Thunder Broker]
                 SB[Service Broker]
                 WB[WebSocket Broker]
                 HB[HTTP Broker]
             end
         end
-        
-        subgraph "Service Management"
-            direction LR
-            subgraph "Service Controller Components"
-                SC[Service Controller]
-                SR[Service Registry]
-            end
-        end
     end
 
-    subgraph "Backend Services"
-        direction LR
+    subgraph "Backend Layer"
+        direction TB
         TS[Thunder Services]
+        OS[Operator Service]
         WS[WebSocket Services]
         HS[HTTP Services]
-        OS[Operator Service]
     end
 
-    %% App Flow
+    %% Client Connections
     FA <-->|JSON-RPC/WS| GW
+
+    %% Gateway Flows
+    GW --> CM
     GW --> ASM
+    GW <--> SC
+
+    %% App Control Flow
     ASM --> ALM
     ALM --> AE
 
-    %% Gateway-Service Interaction
-    GW <--> SC
-
-    %% Request Processing Flow
+    %% Request Pipeline
     GW --> RR
     RR --> OV
+    RR --> RE
     RR --> PA
+
+    %% Security Flow
     PA --> UG
 
     %% Service Control Flow
-    RR --> RE
     RE --> SC
     SC --> SR
 
-    %% Endpoint Routing Flow
+    %% Routing Flow
     RE --> EB
-    EB --> TB
-    EB --> SB
-    EB --> WB
-    EB --> HB
+    EB --> TB & SB & WB & HB
 
     %% Backend Connections
-    TB <--> TS
-    SB <--> OS
-    WB <--> WS
-    HB <--> HS
+    TB <-.->|Thunder| TS
+    SB <-.->|Thunder| OS
+    WB <-.->|WebSocket| WS
+    HB <-.->|HTTP| HS
+
+    %% Styling
+    classDef client fill:#fce4ec,stroke:#880e4f
+    classDef gateway fill:#e8f5e9,stroke:#2e7d32
+    classDef control fill:#f3e5f5,stroke:#4a148c
+    classDef pipeline fill:#fff3e0,stroke:#f57f17
+    classDef security fill:#ffebee,stroke:#c62828
+    classDef service fill:#e3f2fd,stroke:#1565c0
+    classDef routing fill:#fff3e0,stroke:#ff6f00
+    classDef backend fill:#f1f8e9,stroke:#33691e
+
+    class FA client
+    class GW,CM gateway
+    class ASM,ALM,AE control
+    class RR,OV,RE pipeline
+    class PA,UG security
+    class SC,SR service
+    class EB,TB,SB,WB,HB routing
+    class TS,OS,WS,HS backend
 
     %% Configuration Flow
     RR --> CM
