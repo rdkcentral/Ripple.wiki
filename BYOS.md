@@ -12,8 +12,10 @@ BYOS allows third-party services to:
 - Handle custom events and subscriptions
 
 ## Service Integration Flow
+### 1. Connection Phase
+URL ws://127.0.0.1:3474/?service_handshake=ripple:service:gateway:some_service_id
 
-### 1. Registration Phase
+### 2. Registration Phase (optional)
 ```mermaid
 sequenceDiagram
     participant S as Service
@@ -71,7 +73,7 @@ The format of the serviceId URN is
   }
 }
 ```
-### 2. Handshake Protocol (Optional)
+### 3. Handshake Protocol (Optional)
 - **Initial Contact**
   - Protocol version negotiation
   - Capability exchange
