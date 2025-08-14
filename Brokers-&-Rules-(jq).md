@@ -1,53 +1,31 @@
-# Brokers & Rules (jq)
+# Brokers and Rules System in Ripple
 
-## Brokers
-Ripple uses **brokers** to talk to providers:
-- **Thunder** (default)
-- **WebSocket**
-- **HTTP**
+## Overview
 
-Authentication can be enforced per endpoint (e.g., bearer tokens injected via headers or query).
+The Ripple framework utilizes a sophisticated broker system combined with JQ-based rules to manage communication between Firebolt applications and various backend services. This architecture provides flexible routing, transformation, and protocol handling capabilities.
 
-## Rules Engine (jq)
-Many Thunder↔︎Firebolt translations are simple JSON shape changes. Use **jq** filters to transform requests, responses, and events near the broker boundary.
+## Core Components
 
-### Example Use Cases
-- **Time zone mapping**: map a Firebolt method to a Thunder API and extract the `.timezone` field from the response
-- **Secure storage get/set**: remap fields to include `namespace` (e.g., `$context.appId`) and coerce success responses to `null` or to a structured error
+### 1. Endpoint Broker
+The Endpoint Broker serves as the primary routing mechanism in Ripple, directing requests to appropriate backend services based on configured rules. It supports multiple endpoint types including Thunder, HTTP, WebSocket, and custom extensions.
 
-> **Note**: Store jq rules in a config section associated with a brokered endpoint, and reference by API name. Keep them versioned alongside manifests.
+[Learn more about Endpoint Broker](./architecture/EndpointBroker.md)
 
-## JQ Rules Function Support
+### 2. Thunder Broker
+The Thunder Broker specifically manages communication with Thunder plugins through WebSocket connections. It handles connection management, request routing, and subscription management for Thunder-based services.
 
-### Rule Function Definition
-Rule functions are defined using this JSON structure:
+[Learn more about Thunder Broker](./architecture/ThunderBroker.md)
 
-```json
-{
-    "functions": {
-        "territory_firebolt2thunder": {
-            "params": ["territory", "default"],
-            "body": "if $territory == \"US\" then { \"territory\": \"USA\" } else { \"territory\": $default } end"
-        }
-    }
-}
-```
+### 3. Rules Configuration
+The rules system, primarily defined in `ripple.common.rules.json`, provides a declarative way to configure request routing, transformations, and response handling. It uses JQ expressions for powerful data transformation capabilities.
 
-### Function Parameters
-- Parameters are referenced using `$` prefix (e.g., `$territory`)
-- Similar to contextual variables like `$context.app_id`
-- Can accept zero or more parameters
+[Learn more about Ripple Common Rules](./architecture/RippleCommonRules.md)
 
-### Importing Functions
-Add function definitions to your rules file:
+## JQ Rules System
 
-```json
-{
-    "imports": [
-        "/etc/ripple/rules/rule_utils.json"
-    ]
-}
-```
+The JQ Rules System is a powerful feature in Ripple that enables data transformation between Firebolt and Thunder formats using JQ expressions. It provides a flexible way to modify requests, responses, and events as they pass through the brokers.
+
+[Learn more about JQ Rule Functions](./architecture/JQ-Rule-Functions.md)
 
 ### Example Rule Implementation
 ```json
@@ -62,4 +40,26 @@ Add function definitions to your rules file:
 }
 ```
 
-> **Best Practice**: Use functions to centralize common JQ rule patterns and improve maintainability.
+## Best Practices
+
+1. **Rule Organization**
+   - Group related rules together
+   - Use clear, consistent naming
+   - Document complex transformations
+
+2. **Performance**
+   - Keep transformations simple
+   - Use caching when appropriate
+   - Monitor connection health
+
+3. **Maintenance**
+   - Regular testing of rules
+   - Version control for configurations
+   - Documentation updates
+   - Use functions to centralize common JQ rule patterns
+
+## Further Reading
+
+- [Endpoint Broker Deep Dive](./architecture/EndpointBroker.md)
+- [Thunder Broker Implementation](./architecture/ThunderBroker.md)
+- [Rules Configuration Guide](./architecture/RippleCommonRules.md)
