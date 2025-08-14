@@ -123,7 +123,3 @@ For device testing, use the socat wrapper:
    - Document public APIs
    - Keep README files updated
    - Include examples for complex features
-
-## Troubleshooting
-
-For common development issues and solutions, see the [Knowledgebase](./kb) in the `kb` folder.
