@@ -6,9 +6,9 @@
   - [[Developer Setup]]
 - **Design**
   - [[Architecture]]
+  - [[Brokers and Rules System]]
   - [[Ripple SDK]]
   - [[Manifests]]
-  - [[Brokers and Rules System]]
 - **Operate**
   - [[Debugging]]
   - [[Troubleshooting]]
