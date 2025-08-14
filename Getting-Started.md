@@ -42,4 +42,4 @@ See [[Manifests]] for details and sample paths.
 ripple run <DEVICE_IP>
 ```
 
-Next: [[Debugging]] (VS Code LLDB), or dive into [[Brokers & Rules (jq)]].
+Next: [[Debugging]] (VS Code LLDB), or dive into [[Brokers and Rules System]].
