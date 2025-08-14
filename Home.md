@@ -34,7 +34,7 @@ Services are independently deployable, systemd-based components that provide spe
 
 **Highlights**
 - **Rust**: Memory Safety, Concurrency without data races using async/await, Developer productivity, Deterministic behavior and Better long-term maintainability. **No "mystery crashes"**
-- **Extensible**: load device/operator‑specific extensions
+- **Extensible**: load device/operator‑specific extensions/services
 - **Brokers**: Thunder (default), WebSocket, HTTP
 - **Config‑driven**: device/app/extension manifests
 - **Capabilities & grants**: privacy‑aware API surface
