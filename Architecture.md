@@ -48,7 +48,7 @@ graph TB
     
     EM --> ES
     SM --> EB
-    CM --> RM
+    RM --> CM
     CM --> SM
     CM --> EM
 
