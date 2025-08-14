@@ -41,11 +41,6 @@ sequenceDiagram
   - Capability exchange (Optional)
   - Authentication method agreement (Optional)
 
-- **Capability Verification**
-  - Validate service capabilities
-  - Check for conflicts
-  - Verify requirements
-
 - **Rule Exchange** (Optional)
   ```json
   {
