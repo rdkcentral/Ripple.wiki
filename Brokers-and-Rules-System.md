@@ -1,5 +1,3 @@
-# Brokers and Rules System in Ripple
-
 ## Overview
 
 The Ripple framework utilizes a sophisticated broker system combined with JQ-based rules to manage communication between Firebolt applications and various backend services. This architecture provides flexible routing, transformation, and protocol handling capabilities.
