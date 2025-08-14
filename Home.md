@@ -23,7 +23,7 @@ Ripple is a modular Firebolt® gateway designed to serve as the primary access p
 - Parse and validate all requests based on the openRPC schema
 - Verify app-level API permissions before forwarding requests
 - Facilitate service discovery, accept service registration, and manage the lifecycle of service layer connections
-- ~~Perform handshaking with services and exchange service rules~~
+- Perform handshaking with services and optionally exchange service rules
 - Accept service registration requests from services
 - Dynamically route API calls to service layers using the Ripple Service Registry and Service Brokers (agents)
 - Endpoint Broker and Rule Engine route calls and transform requests, responses and events for specific providers
