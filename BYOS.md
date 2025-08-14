@@ -28,18 +28,54 @@ sequenceDiagram
     R->>S: Registration Complete
 ```
 
-#### Registration Process
+#### Service Registration / Unregistration process.
 - Service announces presence to Ripple
 - Provides capabilities manifest (Optional)
 - Establishes communication channel
 - Negotiates protocol version (Optional)
 - Completes authentication (Optional)
 
-### 2. Handshake Protocol
+** Register Request **
+ ```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "Service.register",
+  "params": {
+    "serviceId": "ripple:service:gateway:some_service_id"
+  }
+}
+ ```
+
+** UnRegister Request **
+ ```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "Service.unregister",
+  "params": {
+    "serviceId": "ripple:service:gateway:some_service_id"
+  }
+}
+```
+The format of the serviceId URN is
+<ripple>:<service>:<gateway>:<service_id>
+
+** Response **
+ ```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "status": "success"
+  }
+}
+```
+### 2. Handshake Protocol (Optional)
 - **Initial Contact**
-  - Protocol version negotiation (Optional)
-  - Capability exchange (Optional)
-  - Authentication method agreement (Optional)
+  - Protocol version negotiation
+  - Capability exchange
+  - Authentication method agreement
 
 - **Rule Exchange** (Optional)
   ```json
