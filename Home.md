@@ -20,8 +20,10 @@ Ripple is a modular Firebolt® gateway designed to serve as the primary access p
 
 ### Core Features
 - Accept and manage connections and sessions from Apps
-- Parse and validate all requests based on the openRPC schema
-- Verify app-level API permissions before forwarding requests
+- Request validation: Ripple automaticall validate all incoming requests against the OpenRPC Schema
+- Permission verification : Ripple check app-level API permissions before any requests get forwarded
+- UserGrants: Privacy-aware API surface that respects user consent
+- App Session Management: Ripple handles the complete lifecyle of app connections/sessions  
 - Facilitate service discovery, accept service registration, and manage the lifecycle of service layer connections
 - Perform handshaking with services and optionally exchange service rules
 - Accept dynamic service registration requests from services and bind routing dynamically
