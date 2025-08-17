@@ -1,6 +1,6 @@
 # Bring Your Own Service (BYOS)
 
-BYOS is a key feature of Ripple that enables operators to extend the platform's functionality by integrating their own services. This architecture provides flexibility while maintaining security and standardization.
+BYOS is a key feature of Ripple that enables operators to extend the platform's functionality by integrating their own services. This architecture provides flexibility while maintaining security and standardization. BYOS integrations are via websocket and facilitate language agnostic integration with low coupling.
 
 ## Overview
 
