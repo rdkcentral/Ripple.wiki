@@ -6,7 +6,7 @@ This page shows a minimal local setup to get Ripple running against a device on 
 
 ### Development Environment
 - **Rust Toolchain**
-  - Stable channel (minimum version 1.70.0)
+  - Stable channel (minimum version 1.82.0)
   - Install via [rustup](https://rustup.rs/)
   - Components needed: `rustc`, `cargo`, `rust-std`
 
